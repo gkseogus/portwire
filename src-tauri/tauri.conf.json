@@ -24,7 +24,8 @@
         "resizable": true,
         "maximizable": false,
         "shadow": true,
-        "center": true
+        "center": true,
+        "acceptFirstMouse": true
       }
     ],
     "security": {
