@@ -9,9 +9,11 @@ import {
   LABEL_CLASS,
   MONO_CLASS,
   PANEL_CLASS,
+  PLAIN_TEXT_PROPS,
   SECTION_TITLE_CLASS,
   SELECT_CLASS,
 } from "@/contents/form";
+import { EMPTY_VALUE } from "@/contents/serviceDetail";
 import {
   API_PATH_PATTERN,
   CONNECTION_TEXT,
@@ -109,7 +111,7 @@ const ConnectionSection = ({ env, siblings, detected, onChangeEnv }: ConnectionS
     setCorsKeyText(null);
   };
 
-  const portOf = (name: string): string => `:${siblings.find((s) => s.name === name)?.port ?? "—"}`;
+  const portOf = (name: string): string => `:${siblings.find((s) => s.name === name)?.port ?? EMPTY_VALUE}`;
 
   return (
     <section aria-labelledby={`${id}-title`}>
@@ -158,10 +160,7 @@ const ConnectionSection = ({ env, siblings, detected, onChangeEnv }: ConnectionS
                     onChange={(event) => setPathText(event.target.value.trim())}
                     onBlur={commitPath}
                     onKeyDown={(event) => event.key === "Enter" && commitPath()}
-                    spellCheck={false}
-                    autoComplete="off"
-                    autoCorrect="off"
-                    autoCapitalize="off"
+                    {...PLAIN_TEXT_PROPS}
                     aria-invalid={pathInvalid}
                     aria-describedby={`${id}-api-path-help`}
                     className={cn(INPUT_CLASS, MONO_CLASS, "w-40", pathInvalid && INPUT_ERROR_CLASS)}
@@ -205,10 +204,7 @@ const ConnectionSection = ({ env, siblings, detected, onChangeEnv }: ConnectionS
                     onChange={(event) => setCorsKeyText(event.target.value.trim())}
                     onBlur={commitCorsKey}
                     onKeyDown={(event) => event.key === "Enter" && commitCorsKey()}
-                    spellCheck={false}
-                    autoComplete="off"
-                    autoCorrect="off"
-                    autoCapitalize="off"
+                    {...PLAIN_TEXT_PROPS}
                     aria-invalid={corsKeyInvalid}
                     aria-describedby={corsKeyInvalid ? `${id}-cors-error` : undefined}
                     className={cn(INPUT_CLASS, MONO_CLASS, "w-64", corsKeyInvalid && INPUT_ERROR_CLASS)}
