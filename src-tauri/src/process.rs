@@ -3,7 +3,7 @@
 use crate::contents::process as msg;
 use crate::model::ResolvedService;
 use std::env;
-use std::fs::{self, OpenOptions};
+use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
 use std::os::unix::fs::OpenOptionsExt;
 use std::os::unix::process::CommandExt;
@@ -38,16 +38,8 @@ pub struct ManagedProcess {
 /// stdout+stderr 는 `log_path` 에 덧붙임(상위 폴더 생성, 너무 크면 먼저 `.1` 로 넘김).
 pub fn spawn(svc: &ResolvedService, log_path: &Path) -> Result<ManagedProcess, String> {
     let log_err = |e: io::Error| msg::log_prepare_failed(log_path, e);
-    if let Some(dir) = log_path.parent() {
-        fs::create_dir_all(dir).map_err(log_err)?;
-    }
     rotate_log(log_path, LOG_MAX_BYTES).map_err(log_err)?;
-    let mut log = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .mode(LOG_FILE_MODE)
-        .open(log_path)
-        .map_err(log_err)?;
+    let mut log = open_log(log_path)?;
     let secs = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(0, |d| d.as_secs());
@@ -90,6 +82,20 @@ pub fn spawn(svc: &ResolvedService, log_path: &Path) -> Result<ManagedProcess, S
     let child = cmd.spawn().map_err(|e| msg::spawn_failed(&svc.id, e))?;
     let pgid = child.id();
     Ok(ManagedProcess { child, pgid })
+}
+
+/// 로그 파일을 덧붙이기로 연다. 상위 폴더와 파일이 없으면 만들고, 있는 내용은 그대로 둔다.
+pub fn open_log(path: &Path) -> Result<File, String> {
+    let err = |e: io::Error| msg::log_prepare_failed(path, e);
+    if let Some(dir) = path.parent() {
+        fs::create_dir_all(dir).map_err(err)?;
+    }
+    OpenOptions::new()
+        .create(true)
+        .append(true)
+        .mode(LOG_FILE_MODE)
+        .open(path)
+        .map_err(err)
 }
 
 /// `path` 가 `limit` 바이트보다 크면 `<path>.1` 로 옮긴다(이전 `.1` 은 덮어씀). 없으면 그대로.
