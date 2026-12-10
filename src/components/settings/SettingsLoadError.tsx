@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { BUTTON_CLASS, PRIMARY_BUTTON_CLASS } from "@/contents/form";
-import { LOAD_TEXT } from "@/contents/settings";
+import { ACTION_ERROR_TEXT, LOAD_TEXT } from "@/contents/settings";
 
 interface SettingsLoadErrorFace {
   /** Rust 가 돌려준 원문 — 설정 파일의 어느 줄이 틀렸는지 담고 있다 */
@@ -30,7 +30,7 @@ const SettingsLoadError = ({ message, openError, onRetry, onOpenJson }: Settings
           {LOAD_TEXT.retry}
         </button>
       </div>
-      {openError !== null && <p className="text-[11px] text-rose-400">{openError || LOAD_TEXT.openJsonError}</p>}
+      {openError !== null && <p className="text-[11px] text-rose-400">{openError || ACTION_ERROR_TEXT.openJson}</p>}
     </div>
   </div>
 );

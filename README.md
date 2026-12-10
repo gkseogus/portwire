@@ -37,6 +37,7 @@ Your project's `.env` files are never touched.
 - Servers you started from a terminal show up too. They're detected by port, and you can stop them
 - A settings window that fills in the project type, command, and port when you pick a folder. Backends and frontends are connected by clicking, so you never have to write JSON
 - A frameless 340×520 window that stays on top on every Space. Drag the header to move it, and it remembers where you left it. Double-clicking the header doesn't maximize it
+- A **Hide (숨기기)** button in the header hides the whole app, including an open settings window. Unsaved edits there are kept, and servers keep running. Click the Dock icon to bring the widget back in the same place
 
 ## Quick start
 
@@ -221,8 +222,10 @@ pnpm tauri dev      # run in development (the first build takes a few minutes)
 pnpm tauri build    # release app → src-tauri/target/release/bundle/macos/
 ```
 
-The app shows a Dock icon while it runs. Quit the widget with the close button in its header or from the Dock.
+The app shows a Dock icon while it runs. **Hide (숨기기)** keeps the app running in the background, and clicking the Dock icon brings the widget back. The close button in the header quits the app, as does Quit from the Dock.
 Servers the widget started keep running after you quit it.
+
+Clicks on the widget register even when another app is active. That includes the switches and the close button.
 
 ### Development
 

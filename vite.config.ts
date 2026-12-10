@@ -3,9 +3,6 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { randomBytes } from "node:crypto";
 import path from "node:path";
-import process from "node:process";
-
-const host = process.env.TAURI_DEV_HOST;
 
 // 데스크톱 `tauri dev` 는 웹뷰가 이 개발 서버를 바로 열어 tauri.conf 의 devCsp 가 걸리지 않으므로 여기서 CSP 를 넣는다.
 // 개발 서버(serve)에서만 쓴다 — 배포 빌드는 Tauri 가 release CSP 를 직접 넣는다.
@@ -46,8 +43,7 @@ export default defineConfig(() => ({
     port: 1420,
     strictPort: true,
     // 다른 계정이 같은 포트의 다른 주소 계열을 선점하지 못하게 IPv4 loopback 으로 고정
-    host: host || "127.0.0.1",
-    hmr: host ? { protocol: "ws", host, port: 1421 } : undefined,
+    host: "127.0.0.1",
     watch: { ignored: ["**/src-tauri/**"] },
   },
 }));

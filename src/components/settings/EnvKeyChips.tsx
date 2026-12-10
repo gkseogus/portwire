@@ -1,5 +1,13 @@
 import { useId, useState, type ReactElement } from "react";
-import { BUTTON_CLASS, ERROR_TEXT_CLASS, INPUT_CLASS, INPUT_ERROR_CLASS, LABEL_CLASS, MONO_CLASS } from "@/contents/form";
+import {
+  BUTTON_CLASS,
+  ERROR_TEXT_CLASS,
+  INPUT_CLASS,
+  INPUT_ERROR_CLASS,
+  LABEL_CLASS,
+  MONO_CLASS,
+  PLAIN_TEXT_PROPS,
+} from "@/contents/form";
 import { CONNECTION_TEXT, ENV_KEY_PATTERN, VALIDATION_TEXT } from "@/contents/settings";
 import { cn } from "@/lib/cn";
 
@@ -66,10 +74,7 @@ const EnvKeyChips = ({ keys, onAdd, onRemove }: EnvKeyChipsFace): ReactElement =
             aria-invalid={error !== null}
             aria-describedby={error ? `${id}-error` : undefined}
             placeholder={CONNECTION_TEXT.apiKeyPlaceholder}
-            spellCheck={false}
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="off"
+            {...PLAIN_TEXT_PROPS}
             className={cn(INPUT_CLASS, MONO_CLASS, "h-7 w-44 text-[11px]", error && INPUT_ERROR_CLASS)}
           />
           <button type="button" onClick={handleAdd} disabled={!text.trim()} className={cn(BUTTON_CLASS, "h-7 px-2.5")}>

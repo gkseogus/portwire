@@ -1,5 +1,13 @@
 import { useId, type ReactElement, type ReactNode } from "react";
-import { ERROR_TEXT_CLASS, HELPER_CLASS, INPUT_CLASS, INPUT_ERROR_CLASS, LABEL_CLASS, MONO_CLASS } from "@/contents/form";
+import {
+  ERROR_TEXT_CLASS,
+  HELPER_CLASS,
+  INPUT_CLASS,
+  INPUT_ERROR_CLASS,
+  LABEL_CLASS,
+  MONO_CLASS,
+  PLAIN_TEXT_PROPS,
+} from "@/contents/form";
 import { cn } from "@/lib/cn";
 
 interface TextFieldFace {
@@ -21,7 +29,6 @@ interface TextFieldFace {
   inputClassName?: string;
 }
 
-// 경로·명령은 맞춤법 검사·자동 고침이 값을 망가뜨리므로 모두 끈다
 const TextField = ({
   label,
   value,
@@ -54,10 +61,7 @@ const TextField = ({
           placeholder={placeholder}
           inputMode={inputMode}
           maxLength={maxLength}
-          spellCheck={false}
-          autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="off"
+          {...PLAIN_TEXT_PROPS}
           aria-invalid={Boolean(error)}
           aria-describedby={message ? messageId : undefined}
           className={cn(INPUT_CLASS, mono && MONO_CLASS, error && INPUT_ERROR_CLASS, inputClassName)}

@@ -110,8 +110,6 @@ pub mod process {
 
 /// ops.rs: 서비스 켜기·끄기·로그 메시지.
 pub mod ops {
-    use std::fmt::Display;
-
     pub fn already_running(name: &str) -> String {
         format!("{name} 은(는) 이미 실행 중입니다.")
     }
@@ -130,14 +128,6 @@ pub mod ops {
 
     pub fn service_not_found(id: &str) -> String {
         format!("설정에서 서비스를 찾을 수 없습니다: {id}")
-    }
-
-    pub fn log_dir_failed(e: impl Display) -> String {
-        format!("로그 폴더를 만들지 못했습니다: {e}")
-    }
-
-    pub fn log_file_failed(e: impl Display) -> String {
-        format!("로그 파일을 만들지 못했습니다: {e}")
     }
 }
 

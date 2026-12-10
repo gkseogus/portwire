@@ -49,6 +49,17 @@ describe("WidgetHeader", () => {
     await waitFor(() => expect(calls).toContainEqual({ cmd: "plugin:window|close", args: { label: "main" } }));
   });
 
+  it("숨기기 버튼은 Dock 복귀 방법을 알려주고, 창을 닫지 않고 앱을 숨기는 IPC 를 보낸다", async () => {
+    mockWindows("main");
+    const calls = mockCommands({});
+    renderHeader();
+    const hideButton = screen.getByRole("button", { name: MESSAGES.hide });
+    expect(hideButton).toHaveAccessibleDescription(/Dock/);
+    await userEvent.click(hideButton);
+    await waitFor(() => expect(calls).toContainEqual({ cmd: "plugin:app|app_hide", args: {} }));
+    expect(calls.map(({ cmd }) => cmd)).not.toContain("plugin:window|close");
+  });
+
   it("header 와 텍스트는 드래그 영역이고 버튼은 아니다", () => {
     renderHeader();
     expect(screen.getByRole("banner")).toHaveAttribute("data-tauri-drag-region");

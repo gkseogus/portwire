@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ServiceEditor from "@/components/settings/ServiceEditor";
+import { EMPTY_VALUE } from "@/contents/serviceDetail";
 import { CONNECTION_TEXT, PREVIEW_TEXT, SERVICE_TEXT } from "@/contents/settings";
 import { addService, toDraft } from "@/lib/settingsDraft";
 import { validateDraft } from "@/lib/settingsValidation";
@@ -163,7 +164,7 @@ describe("ServiceEditor — 연결과 미리보기", () => {
     await userEvent.selectOptions(select, "");
 
     expect(within(preview()).queryByText(/NEXT_PUBLIC_API_BASE_URL/)).not.toBeInTheDocument();
-    expect(within(preview()).getByText(PREVIEW_TEXT.empty)).toBeInTheDocument();
+    expect(within(preview()).getByText(EMPTY_VALUE)).toBeInTheDocument();
     // 칩은 남아 있어 다시 고르면 그대로 연결된다
     await userEvent.selectOptions(select, "admin");
     expect(within(preview()).getByText("NEXT_PUBLIC_API_BASE_URL=http://localhost:5173")).toBeInTheDocument();

@@ -118,7 +118,7 @@ const ServiceEditor = ({ draft, groupIndex, serviceIndex, issues, onChange, onRe
               helper={folderMessage}
               error={folderError}
               mono
-              placeholder="~/Desktop/my_project"
+              placeholder={SERVICE_TEXT.folderPlaceholder}
               action={
                 <button
                   type="button"

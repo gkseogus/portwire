@@ -30,10 +30,7 @@ export const makeService = (overrides: Partial<ServiceFace> = {}): ServiceFace =
 
 export const makeGroup = (name: string, services: ServiceFace[]): GroupFace => ({ name, services });
 
-export const makeSnapshot = (groups: GroupFace[] = []): SnapshotFace => ({
-  groups,
-  configPath: "/Users/dev/Library/Application Support/widget/services.json",
-});
+export const makeSnapshot = (groups: GroupFace[] = []): SnapshotFace => ({ groups });
 
 export interface IpcCallFace {
   cmd: string;

@@ -6,6 +6,9 @@ export const TOAST_DURATION_MS = 2000;
 /** 감지된 CORS 변수가 없을 때 쓰는 이름 */
 export const DEFAULT_CORS_KEY = "CORS_ORIGINS";
 
+/** CORS 변수 이름: Rust detect_project 의 corsEnvKeys 와 같은 기준 */
+export const CORS_KEY_PATTERN = /CORS|ALLOWED_ORIGINS$/;
+
 /** Rust config::is_env_key 와 같은 규칙: `[A-Za-z_][A-Za-z0-9_]*` */
 export const ENV_KEY_PATTERN = /^[A-Za-z_][A-Za-z0-9_]*$/;
 
@@ -62,7 +65,6 @@ export const LOAD_TEXT = {
   hint: "설정 파일에 고칠 곳이 있어요. JSON 을 직접 열어 아래 줄을 고친 뒤 다시 시도하세요.",
   openJson: "JSON 직접 편집",
   retry: "다시 시도",
-  openJsonError: "설정 파일을 열지 못했어요.",
 } as const;
 
 export const SIDEBAR_TEXT = {
@@ -105,6 +107,7 @@ export const SERVICE_TEXT = {
   basicTitle: "기본",
   folderLabel: "폴더",
   folderHelper: "서버를 실행할 프로젝트 폴더예요.",
+  folderPlaceholder: "~/Desktop/my_project",
   pickFolder: "폴더 선택",
   detecting: "폴더 살펴보는 중…",
   detectError: "폴더를 살펴보지 못했어요. 폴더가 있는지 확인하세요.",
@@ -148,6 +151,7 @@ export const ENV_TEXT = {
   helper: "실행할 때 더 넣을 값이에요. 비밀번호·토큰은 위젯 화면에 보이니 넣지 마세요.",
   empty: "추가한 환경변수가 없어요.",
   keyLabel: "변수 이름",
+  keyPlaceholder: "NAME",
   valueLabel: "값",
   templateLabel: "템플릿 넣기",
   templatePlaceholder: "템플릿",
@@ -174,7 +178,6 @@ export const PREVIEW_TEXT = {
   folder: "폴더",
   command: "명령",
   env: "env",
-  empty: "—",
 } as const;
 
 export const SAVE_TEXT = {

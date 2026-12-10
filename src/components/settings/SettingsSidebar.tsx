@@ -1,6 +1,7 @@
 import type { KeyboardEvent, ReactElement } from "react";
 import KindBadge from "@/components/settings/KindBadge";
 import { GHOST_BUTTON_CLASS, NAV_ITEM_ACTIVE_CLASS, NAV_ITEM_CLASS, SECTION_TITLE_CLASS } from "@/contents/form";
+import { EMPTY_VALUE } from "@/contents/serviceDetail";
 import { SIDEBAR_TEXT } from "@/contents/settings";
 import { ICON_SVG_PROPS } from "@/contents/widgetHeader";
 import { cn } from "@/lib/cn";
@@ -102,7 +103,7 @@ const SettingsSidebar = ({
                             <span className="flex-1 min-w-0 truncate">{service.name || SIDEBAR_TEXT.unnamed}</span>
                             {hasIssue(gi, si) && issueMark}
                             <KindBadge kind={inferKind(service.command)} />
-                            <span className="shrink-0 font-mono text-[11px] text-zinc-500">:{service.port ?? "—"}</span>
+                            <span className="shrink-0 font-mono text-[11px] text-zinc-500">:{service.port ?? EMPTY_VALUE}</span>
                           </button>
                         </li>
                       );

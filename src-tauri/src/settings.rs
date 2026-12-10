@@ -27,9 +27,14 @@ const ENV_FILES: [&str; 5] = [
     ".env.example",
 ];
 
+/// 종류별 실행 명령과 기본 포트. `{module}` 은 감지한 Python 모듈로 바꾸고 `{port}` 는 설정 템플릿으로 남긴다.
+const FASTAPI_COMMAND: &str = ".venv/bin/uvicorn {module}:app --reload --port {port}";
+const FASTAPI_PORT: u16 = 8000;
 /// `-H 127.0.0.1`: next dev 는 기본이 모든 인터페이스라 LAN 에 노출된다 (README 보안 주의).
 const NEXT_COMMAND: &str = "./node_modules/.bin/next dev -H 127.0.0.1 -p {port}";
+const NEXT_PORT: u16 = 3000;
 const VITE_COMMAND: &str = "./node_modules/.bin/vite --port {port} --strictPort";
+const VITE_PORT: u16 = 5173;
 
 /// 같은 프로세스에서 저장이 겹쳐도 임시 파일 이름이 겹치지 않게 붙이는 번호.
 static TMP_SEQ: AtomicU64 = AtomicU64::new(0);
@@ -162,19 +167,19 @@ fn detect(cwd: &str, home: Option<&Path>) -> Result<ProjectInfo, String> {
             .any(|k| pkg[*k].get(name).is_some())
     };
     let (kind, command, default_port) = if let Some(module) = fastapi_module {
-        let command = format!(".venv/bin/uvicorn {module}:app --reload --port {{port}}");
-        (ProjectKind::Fastapi, Some(command), Some(8000))
+        let command = FASTAPI_COMMAND.replace("{module}", module);
+        (ProjectKind::Fastapi, Some(command), Some(FASTAPI_PORT))
     } else if has_dep("next") {
         (
             ProjectKind::Next,
             Some(NEXT_COMMAND.to_string()),
-            Some(3000),
+            Some(NEXT_PORT),
         )
     } else if has_dep("vite") {
         (
             ProjectKind::Vite,
             Some(VITE_COMMAND.to_string()),
-            Some(5173),
+            Some(VITE_PORT),
         )
     } else {
         (ProjectKind::Unknown, None, None)

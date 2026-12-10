@@ -12,7 +12,7 @@ const SettingsSkeleton = (): ReactElement => (
           <div key={group} className="space-y-2">
             <div className="h-3.5 w-24 rounded bg-zinc-800" />
             {Array.from({ length: rows }, (_, row) => (
-              <div key={row} className="h-3 ml-3 w-32 rounded bg-zinc-800/70" />
+              <div key={row} className="h-3 w-32 ml-3 rounded bg-zinc-800/70" />
             ))}
           </div>
         ))}

@@ -7,6 +7,7 @@ import {
   INPUT_ERROR_CLASS,
   LABEL_CLASS,
   MONO_CLASS,
+  PLAIN_TEXT_PROPS,
   PRIMARY_BUTTON_CLASS,
 } from "@/contents/form";
 import { ENV_TEXT } from "@/contents/settings";
@@ -56,10 +57,7 @@ const EnvPastePanel = ({ onApply, onClose }: EnvPastePanelFace): ReactElement =>
         }}
         onKeyDown={handleKeyDown}
         placeholder={ENV_TEXT.pastePlaceholder}
-        spellCheck={false}
-        autoComplete="off"
-        autoCorrect="off"
-        autoCapitalize="off"
+        {...PLAIN_TEXT_PROPS}
         aria-invalid={nothing}
         aria-describedby={nothing ? `${id}-error ${id}-help` : `${id}-help`}
         className={cn(INPUT_CLASS, MONO_CLASS, "h-auto py-2 text-[11.5px] leading-5 resize-y", nothing && INPUT_ERROR_CLASS)}

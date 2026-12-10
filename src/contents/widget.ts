@@ -44,5 +44,8 @@ export const MESSAGES = {
   openLog: "로그 열기",
   retry: "다시 시도",
   refresh: "새로고침",
+  hide: "숨기기",
+  /** 헤더 숨기기 버튼 툴팁: 다시 띄우는 방법까지 알린다 */
+  hideHint: "숨기기 (Dock 아이콘을 누르면 다시 나타납니다)",
   close: "닫기",
 } as const;

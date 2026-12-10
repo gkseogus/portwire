@@ -3,6 +3,7 @@ import KindBadge from "@/components/settings/KindBadge";
 import ConfirmButton from "@/components/ui/ConfirmButton";
 import TextField from "@/components/ui/TextField";
 import { BUTTON_CLASS, PANEL_CLASS, SECTION_TITLE_CLASS } from "@/contents/form";
+import { EMPTY_VALUE } from "@/contents/serviceDetail";
 import { GROUP_TEXT, SIDEBAR_TEXT } from "@/contents/settings";
 import { ICON_SVG_PROPS } from "@/contents/widgetHeader";
 import { updateGroup } from "@/lib/settingsDraft";
@@ -69,7 +70,7 @@ const GroupEditor = ({
                     </span>
                     <KindBadge kind={inferKind(service.command)} />
                     <span className="flex-1 min-w-0 font-mono text-[11px] text-zinc-500 truncate">{service.cwd}</span>
-                    <span className="shrink-0 font-mono text-[11px] text-zinc-400">:{service.port ?? "—"}</span>
+                    <span className="shrink-0 font-mono text-[11px] text-zinc-400">:{service.port ?? EMPTY_VALUE}</span>
                   </button>
                 </li>
               ))}

@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { MESSAGES } from "@/contents/widget";
 import { ICON_BUTTON_CLASS, ICON_SVG_PROPS, RUNNING_COUNT_SUFFIX } from "@/contents/widgetHeader";
 import { useCloseWidget } from "@/hooks/useCloseWidget";
+import { useHideWidget } from "@/hooks/useHideWidget";
 import { cn } from "@/lib/cn";
 
 interface WidgetHeaderFace {
@@ -21,6 +22,7 @@ const WidgetHeader = ({
   onRefresh,
   onOpenSettings,
 }: WidgetHeaderFace): ReactElement => {
+  const hideWidget = useHideWidget();
   const closeWidget = useCloseWidget();
 
   return (
@@ -52,6 +54,17 @@ const WidgetHeader = ({
           <path d="M14 17H5" />
           <circle cx="17" cy="17" r="3" />
           <circle cx="7" cy="7" r="3" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        aria-label={MESSAGES.hide}
+        title={MESSAGES.hideHint}
+        onClick={() => hideWidget.mutate()}
+        className={ICON_BUTTON_CLASS}
+      >
+        <svg {...ICON_SVG_PROPS}>
+          <path d="M5 12h14" />
         </svg>
       </button>
       <button type="button" aria-label={MESSAGES.close} onClick={() => closeWidget.mutate()} className={ICON_BUTTON_CLASS}>

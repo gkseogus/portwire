@@ -1,3 +1,6 @@
+/** 설정 창의 label. Rust lib.rs 의 SETTINGS_LABEL 과 같다 */
+export const SETTINGS_WINDOW_LABEL = "settings";
+
 /** 스켈레톤의 화면낭독기용 라벨 */
 export const LOADING_LABEL = "불러오는 중";
 

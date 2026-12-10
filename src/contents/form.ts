@@ -38,6 +38,14 @@ export const CHECKBOX_CLASS = "size-3.5 rounded accent-emerald-500 cursor-pointe
 
 export const MONO_CLASS = "font-mono text-[12px]";
 
+/** 경로·명령·변수 이름은 맞춤법 검사·자동 고침이 값을 망가뜨리므로 모두 끈다 */
+export const PLAIN_TEXT_PROPS = {
+  spellCheck: false,
+  autoComplete: "off",
+  autoCorrect: "off",
+  autoCapitalize: "off",
+} as const;
+
 /** 두 단계 삭제 확인 버튼 문구 */
 export const CONFIRM_TEXT = {
   confirm: "삭제",
