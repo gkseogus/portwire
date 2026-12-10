@@ -31,7 +31,6 @@ export interface GroupFace {
 
 export interface SnapshotFace {
   groups: GroupFace[];
-  configPath: string;
 }
 
 export interface ToggleGroupVariablesFace {
