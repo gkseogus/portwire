@@ -1,5 +1,5 @@
 import type { ProjectKindType } from "@/types/config";
-import { API_REF_PATTERN, URL_REF_PATTERN } from "@/contents/settings";
+import { API_REF_PATTERN, CORS_KEY_PATTERN, URL_REF_PATTERN } from "@/contents/settings";
 import type { ApiConnectionFace, CorsConnectionFace, EnvRowFace } from "@/types/settings";
 
 /** `{이름.url}` */
@@ -11,8 +11,7 @@ export const apiRef = (name: string, path: string): string => `${urlRef(name)}${
 /** `{a.url},{b.url}` */
 export const corsValue = (frontends: string[]): string => frontends.map(urlRef).join(",");
 
-// Rust detect_project 의 corsEnvKeys 와 같은 기준
-const isCorsKey = (key: string): boolean => key.includes("CORS") || key.endsWith("ALLOWED_ORIGINS");
+const isCorsKey = (key: string): boolean => CORS_KEY_PATTERN.test(key);
 
 const refName = (text: string): string | null => URL_REF_PATTERN.exec(text.trim())?.[1] ?? null;
 
