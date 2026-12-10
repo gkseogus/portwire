@@ -112,10 +112,8 @@ pub struct GroupView {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "camelCase")]
 pub struct Snapshot {
     pub groups: Vec<GroupView>,
-    pub config_path: String,
 }
 
 /// 폴더에서 감지한 프로젝트 종류.

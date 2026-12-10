@@ -5,8 +5,6 @@ use crate::model::{GroupView, Listener, ManagedInfo, ResolvedService, ServiceSta
 use crate::process::{self, ManagedProcess, STOP_GRACE};
 use crate::{config, ports, status};
 use std::collections::HashMap;
-use std::fs;
-use std::os::unix::fs::OpenOptionsExt;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
@@ -46,10 +44,7 @@ pub fn snapshot(paths: &Paths, reg: &Registry) -> Result<Snapshot, String> {
             }),
         }
     }
-    Ok(Snapshot {
-        groups,
-        config_path: paths.config.display().to_string(),
-    })
+    Ok(Snapshot { groups })
 }
 
 /// 서비스를 켠다. 이미 켜져 있거나 포트를 다른 프로그램이 쓰고 있으면 거절한다.
@@ -126,15 +121,7 @@ pub fn log_path(paths: &Paths, id: &str) -> Result<PathBuf, String> {
 /// 로그 파일 경로. 아직 한 번도 안 켠 서비스면 폴더와 빈 파일을 만든다(있는 내용은 그대로 둔다).
 pub fn prepare_log(paths: &Paths, id: &str) -> Result<PathBuf, String> {
     let path = log_path(paths, id)?;
-    if let Some(dir) = path.parent() {
-        fs::create_dir_all(dir).map_err(msg::log_dir_failed)?;
-    }
-    fs::OpenOptions::new()
-        .create(true)
-        .append(true)
-        .mode(process::LOG_FILE_MODE)
-        .open(&path)
-        .map_err(msg::log_file_failed)?;
+    process::open_log(&path)?;
     Ok(path)
 }
 
