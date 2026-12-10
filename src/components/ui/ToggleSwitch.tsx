@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import { cn } from "@/lib/cn";
 
 interface ToggleSwitchFace {
@@ -8,7 +9,7 @@ interface ToggleSwitchFace {
   disabled?: boolean;
 }
 
-const ToggleSwitch = ({ checked, onChange, label, disabled = false }: ToggleSwitchFace) => (
+const ToggleSwitch = ({ checked, onChange, label, disabled = false }: ToggleSwitchFace): ReactElement => (
   <button
     type="button"
     role="switch"
