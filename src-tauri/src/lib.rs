@@ -164,7 +164,6 @@ async fn open_settings(app: AppHandle, window: WebviewWindow) -> Result<(), Stri
 }
 
 /// 위젯을 꺼도 위젯이 띄운 서버는 계속 돈다 (의도된 동작). 다시 켜면 외부 서버로 보인다.
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_window_state::Builder::new().build())
