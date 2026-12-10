@@ -1,5 +1,6 @@
 import { useId, type ReactElement } from "react";
 import { SECTION_TITLE_CLASS } from "@/contents/form";
+import { EMPTY_VALUE } from "@/contents/serviceDetail";
 import { PREVIEW_TEXT } from "@/contents/settings";
 import { resolveTemplate } from "@/lib/template";
 import type { DraftServiceFace } from "@/types/settings";
@@ -15,8 +16,8 @@ const ServicePreview = ({ service, groupPorts }: ServicePreviewFace): ReactEleme
   const id = useId();
   const resolve = (text: string): string => resolveTemplate(text, service.port, groupPorts);
   const rows: [string, ReactElement | string][] = [
-    [PREVIEW_TEXT.folder, service.cwd || PREVIEW_TEXT.empty],
-    [PREVIEW_TEXT.command, resolve(service.command) || PREVIEW_TEXT.empty],
+    [PREVIEW_TEXT.folder, service.cwd || EMPTY_VALUE],
+    [PREVIEW_TEXT.command, resolve(service.command) || EMPTY_VALUE],
     [
       PREVIEW_TEXT.env,
       service.env.length > 0 ? (
@@ -26,7 +27,7 @@ const ServicePreview = ({ service, groupPorts }: ServicePreviewFace): ReactEleme
           ))}
         </>
       ) : (
-        PREVIEW_TEXT.empty
+        EMPTY_VALUE
       ),
     ],
   ];
