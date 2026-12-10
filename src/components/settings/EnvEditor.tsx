@@ -1,7 +1,15 @@
 import { useId, useRef, useState, type ReactElement } from "react";
 import EnvPastePanel from "@/components/settings/EnvPastePanel";
 import TemplateMenu from "@/components/settings/TemplateMenu";
-import { ERROR_TEXT_CLASS, GHOST_BUTTON_CLASS, HELPER_CLASS, INPUT_CLASS, INPUT_ERROR_CLASS, MONO_CLASS } from "@/contents/form";
+import {
+  ERROR_TEXT_CLASS,
+  GHOST_BUTTON_CLASS,
+  HELPER_CLASS,
+  INPUT_CLASS,
+  INPUT_ERROR_CLASS,
+  MONO_CLASS,
+  PLAIN_TEXT_PROPS,
+} from "@/contents/form";
 import { ENV_TEXT } from "@/contents/settings";
 import { ICON_SVG_PROPS } from "@/contents/widgetHeader";
 import { cn } from "@/lib/cn";
@@ -49,14 +57,6 @@ const EnvEditor = ({ env, issues, templateOptions, onChange }: EnvEditorFace): R
     return true;
   };
 
-  const inputProps = {
-    type: "text",
-    spellCheck: false,
-    autoComplete: "off",
-    autoCorrect: "off",
-    autoCapitalize: "off",
-  } as const;
-
   return (
     <details
       open={open}
@@ -82,19 +82,21 @@ const EnvEditor = ({ env, issues, templateOptions, onChange }: EnvEditorFace): R
             <div key={index}>
               <div className="grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)_auto_auto] items-center gap-1.5">
                 <input
-                  {...inputProps}
+                  type="text"
+                  {...PLAIN_TEXT_PROPS}
                   aria-label={`${ENV_TEXT.keyLabel} ${n}`}
                   value={row.key}
                   onChange={(event) => updateRow(index, { key: event.target.value.trim() })}
                   // 방금 추가한 빈 줄에 바로 입력할 수 있게
                   autoFocus={row.key === "" && index === env.length - 1}
-                  placeholder="NAME"
+                  placeholder={ENV_TEXT.keyPlaceholder}
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? errorId : undefined}
                   className={cn(INPUT_CLASS, MONO_CLASS, "px-2 text-[11.5px]", error && INPUT_ERROR_CLASS)}
                 />
                 <input
-                  {...inputProps}
+                  type="text"
+                  {...PLAIN_TEXT_PROPS}
                   aria-label={`${ENV_TEXT.valueLabel} ${n}`}
                   value={row.value}
                   onChange={(event) => updateRow(index, { value: event.target.value })}
